@@ -1,5 +1,5 @@
 .body{
-    background-color: #262626;
+    background-color: #353535;
     color:#ece4d7;
     box-sizing: border-box;
     padding: 3rem 10px;
@@ -14,7 +14,8 @@
     padding-top: 30px;
     position: relative;
     font-size:2rem;
-    opacity: 0.5;  
+    opacity: 0.5;
+    box-sizing: border-box;
 }
 
 .container:hover {

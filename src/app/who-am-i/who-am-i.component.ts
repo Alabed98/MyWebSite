@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { Component, DestroyRef, ElementRef, HostListener, OnInit, QueryList, ViewChildren, inject } from '@angular/core';
 
 @Component({
   selector: 'app-who-am-i',
@@ -6,79 +6,61 @@ import { Component, ElementRef, HostListener, QueryList, ViewChild, ViewChildren
   templateUrl: './who-am-i.component.html',
   styleUrl: './who-am-i.component.css'
 })
-export class WhoAmIComponent {
-  ngOnInit(){
+export class WhoAmIComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly startDate = new Date('2026-03-01T00:00:00Z');
 
-    this.counter();
-  }
-  @ViewChildren('highlightText') texts!:QueryList<ElementRef<HTMLElement>>;
+  @ViewChildren('highlightText') texts!: QueryList<ElementRef<HTMLElement>>;
 
+  count = '';
 
-  @HostListener('window:scroll')
-  updateHighlight(){
-    this.texts.forEach(e =>{
-    const element = e.nativeElement;
-    const rect = element.getBoundingClientRect();
+  ngOnInit(): void {
+    this.updateDisplay();
 
-    const midScreen = window.innerHeight / 2;
-    const isInBand = rect.top > midScreen && rect.top < midScreen + 130;
-    element.style.filter = isInBand? 'brightness(1)': 'brightness(0.5)'
-    })
-  }
-
-  hours = 0;
-  minutes = 0;
-  seconds = 0;
-  days = 0;
-  year = 0;
-  startDate:Date = new Date('2024-07-01T00:00:00Z');
-
-  
-  counter(){  
-    const currentDate = new Date();
-    const diff = currentDate.getTime() - this.startDate.getTime();
-    const totalSeconds = Math.floor(diff / 1000);
-    this.year = Math.floor(totalSeconds / (365 * 24 * 60 * 60));
-    this.days = Math.floor((totalSeconds/60/60/24) % 365);
-    this.hours = Math.floor(((totalSeconds/60/60) % 24) % 365);
-    this.minutes = Math.floor((totalSeconds % 3600) / 60);
-    this.seconds = totalSeconds % 60;
-
-    setInterval(() => {
-          this.seconds++;
-
-    if (this.seconds >= 60) {
-      this.seconds = 0;
-      this.minutes++;
-    }
-
-    if (this.minutes >= 60) {
-      this.minutes = 0;
-      this.hours++;
-    }
-
-    if (this.hours >= 24) {
-      this.hours = 0;
-      this.days++;
-    }
-
-    if(this.days >= 365){
-      this.days = 0;
-      this.year++;
-    }
+    const intervalId = setInterval(() => {
       this.updateDisplay();
     }, 1000);
+
+    this.destroyRef.onDestroy(() => {
+      clearInterval(intervalId);
+    });
   }
 
-  updateDisplay(){
-      this.count =`${this.year} year${this.year > 1 ? 's' :''}, ` 
-                  +`${this.days} day${this.days>1? 's': ''} and `
-                  + this.checkNumber(this.seconds)  + `${this.seconds > 1 ? ' seconds': ' second' }` ;
-             
-  }
-  checkNumber(n:number) : string{
-    return n < 10? '0' + n: n.toString();
+  @HostListener('window:scroll')
+  updateHighlight(): void {
+    this.texts.forEach((item) => {
+      const element = item.nativeElement;
+      const rect = element.getBoundingClientRect();
+
+      const midScreen = window.innerHeight / 2;
+      const isInBand = rect.top > midScreen && rect.top < midScreen + 130;
+      element.style.filter = isInBand ? 'brightness(1)' : 'brightness(0.5)';
+    });
   }
 
-  count =this.year + "year" + this.days + "days"+ this.hours + ":" + this.minutes + ":" + this.seconds;
+  private updateDisplay(): void {
+    const diffMs = Math.max(0, Date.now() - this.startDate.getTime());
+    const totalSeconds = Math.floor(diffMs / 1000);
+
+    const year = Math.floor(totalSeconds / (365 * 24 * 60 * 60));
+    const days = Math.floor((totalSeconds % (365 * 24 * 60 * 60)) / (24 * 60 * 60));
+    const hours = Math.floor((totalSeconds % (24 * 60 * 60)) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    const parts: string[] = [];
+    if (year > 0) {
+      parts.push(`${year} year${year === 1 ? '' : 's'}`);
+    }
+    parts.push(`${days} day${days === 1 ? '' : 's'}`);
+    parts.push(`${hours} hour${hours === 1 ? '' : 's'}`);
+    parts.push(`${minutes} minute${minutes === 1 ? '' : 's'}`);
+
+    const formattedSeconds = `${this.padTwo(seconds)} second${seconds === 1 ? '' : 's'}`;
+    this.count = `${parts.join(', ')} and ${formattedSeconds}`;
+  }
+
+  private padTwo(value: number): string {
+    return value < 10 ? `0${value}` : value.toString();
+  }
 }

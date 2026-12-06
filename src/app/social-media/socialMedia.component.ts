@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, QueryList, ViewChildren } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-socialMedia',
@@ -6,8 +6,4 @@ import { Component, ElementRef, HostListener, QueryList, ViewChildren } from '@a
   templateUrl: './socialMedia.component.html',
   styleUrl: './socialMedia.component.css'
 })
-export class SocialMediaComponent {
-
-
-
-}
+export class SocialMediaComponent {}

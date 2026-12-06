@@ -26,6 +26,11 @@ p{
     transition: filter 0.2s linear;
 }
 
+#counter{
+    color:#deae55;
+    font-weight: 600;
+}
+
 @media screen and (max-width:500px) {
     p{
         font-size: 1.5rem;

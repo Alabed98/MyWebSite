@@ -1,21 +1,3 @@
-@media screen and (max-width:400px) {
-    .mobile{
-        display:block !important;
-    }
-
-    .desktop{
-    display: none !important;
-    }
-}
-
-.mobile {
-  display: none;
-}
-
-.desktop {
+:host {
   display: block;
-}
-
-body{
-  width: 100%;
 }

@@ -1,33 +1,90 @@
-<div class="body row g-0">
-  <div class="row justify-content-center align-items-center">
-    <div class="col-12 text-center">
-      <h1>Let's Get In Touch.</h1>
-    </div>
-  </div>
+<footer class="section section--surface contact-footer" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact-grid" appReveal>
+      <div class="contact-direct">
+        <p class="section-eyebrow">05 / Contact</p>
+        <h2 id="contact-heading" class="contact-title">Let's get in touch.</h2>
+        <p class="contact-intro">
+          Reach out regarding software implementation, technical collaboration, or questions about my projects.
+        </p>
 
-  <div class="row justify-content-center">
-    <div class="col-md-8">
-      <div class="row justify-content-center">
-        <div class="col-sm-6 my-3">
-          <a href="mailto:abdulrahman.alabed98@gmail.com" aria-label="Send an email to Abdulrahman Alabed">
-            <div class="container bg-light2 rounded-2 pb-3">
-              <i class="fa-solid fa-envelope grey2" aria-hidden="true"></i>
-            </div>
+        <div class="email-row">
+          <a class="email-link" [href]="'mailto:' + email">
+            <app-icon name="mail" [size]="18" />
+            <span>{{ email }}</span>
           </a>
+
+          <button
+            type="button"
+            class="copy-btn"
+            [class.copy-btn--copied]="copied()"
+            [attr.aria-label]="copied() ? 'Email address copied' : 'Copy email address'"
+            (click)="copyEmail()">
+            <app-icon [name]="copied() ? 'check' : 'copy'" [size]="15" />
+            <span>{{ copied() ? 'Copied' : 'Copy' }}</span>
+          </button>
+
+          <span class="sr-only" role="status" aria-live="polite">
+            {{ copyAnnouncement() }}
+          </span>
         </div>
 
-        <div class="col-sm-6 my-3">
-          <a href="tel:015734687379" aria-label="Call Abdulrahman Alabed">
-            <div class="container bg-light2 rounded-2 pb-3">
-              <i class="fa-solid fa-phone grey2" aria-hidden="true"></i>
-            </div>
-          </a>
+        <div class="secondary-meta">
+          <span class="location-label">Bonn, Germany</span>
         </div>
       </div>
+
+      <div id="social-media" class="contact-social">
+        <p class="elsewhere-label">Elsewhere</p>
+
+        <ul class="social-list">
+          @for (link of socialLinks; track link.name) {
+            <li class="social-item">
+              <a
+                class="social-link"
+                [href]="link.href"
+                target="_blank"
+                rel="noopener noreferrer">
+                <span class="social-identity">
+                  <app-icon [name]="link.icon" [size]="18" />
+                  <span>{{ link.name }}</span>
+                </span>
+                <app-icon class="social-arrow" name="arrow-up-right" [size]="17" />
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="copyright">&copy; {{ currentYear }} Abdulrahman Alabed</p>
+
+      <nav class="legal-nav" aria-label="Legal">
+        <a
+          class="legal-link"
+          lang="de"
+          routerLink="/impressum"
+          routerLinkActive="legal-link--active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: true }">
+          Impressum
+        </a>
+        <a
+          class="legal-link"
+          lang="de"
+          routerLink="/datenschutz"
+          routerLinkActive="legal-link--active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: true }">
+          Datenschutz
+        </a>
+      </nav>
+
+      <button type="button" class="back-to-top" (click)="scrollToTop()">
+        <span>Back to top</span>
+        <app-icon name="arrow-up" [size]="15" />
+      </button>
     </div>
   </div>
-
-  <div class="d-flex justify-content-center align-items-end">
-    <p style="margin: 0;">&copy; {{ currentYear }} Abdulrahman Alabed</p>
-  </div>
-</div>
+</footer>

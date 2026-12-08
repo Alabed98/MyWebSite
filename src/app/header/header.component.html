@@ -1,0 +1,56 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" routerLink="/" fragment="top" (click)="onWordmarkClick()">Abdulrahman Alabed</a>
+
+    <nav class="desktop-nav" aria-label="Primary">
+      <ul class="nav-list">
+        @for (item of navItems; track item.id) {
+          <li>
+            <a
+              class="nav-link"
+              [class.nav-link--active]="activeSection() === item.id"
+              routerLink="/"
+              [fragment]="item.id"
+              [attr.aria-current]="activeSection() === item.id ? 'location' : null">
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <button
+      #menuToggle
+      type="button"
+      class="menu-toggle"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-controls]="menuOpen() ? 'mobile-nav' : null"
+      [attr.aria-label]="menuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+      (click)="toggleMenu()">
+      <app-icon [name]="menuOpen() ? 'close' : 'menu'" [size]="20" />
+    </button>
+  </div>
+
+  @if (menuOpen()) {
+    <div class="mobile-backdrop" aria-hidden="true" (click)="closeMenu(true)"></div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Primary mobile">
+      <div class="container">
+        <ul class="mobile-nav-list">
+          @for (item of navItems; track item.id) {
+            <li class="mobile-nav-item">
+              <a
+                class="mobile-nav-link"
+                [class.mobile-nav-link--active]="activeSection() === item.id"
+                routerLink="/"
+                [fragment]="item.id"
+                [attr.aria-current]="activeSection() === item.id ? 'location' : null"
+                (click)="closeMenu()">
+                <span>{{ item.label }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </nav>
+  }
+</header>

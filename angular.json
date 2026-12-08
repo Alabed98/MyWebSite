@@ -24,17 +24,35 @@
               {
                 "glob": "**/*",
                 "input": "public",
+                "ignore": [
+                  "_headers",
+                  "favicon.ico",
+                  "favicon.svg",
+                  "apple-touch-icon.png"
+                ],
                 "output": "/public"
+              },
+              {
+                "glob": "{_headers,favicon.ico,favicon.svg,apple-touch-icon.png}",
+                "input": "public",
+                "output": "/"
               }
             ],
             "styles": [
-              "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "src/styles.css"
             ],
             "scripts": []
           },
           "configurations": {
             "production": {
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": false
+              },
               "budgets": [
                 {
                   "type": "initial",

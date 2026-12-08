@@ -1,10 +1,6 @@
-<app-first-view id="first"></app-first-view>
-<app-who-am-i id="about-me"></app-who-am-i>
-<div id="experience">
-  <app-experience class="desktop"></app-experience>
-  <app-experience2 class="mobile"></app-experience2>
-</div>
-<app-tools id="tools"></app-tools>
-<app-current-project id="projects"></app-current-project>
-<app-socialMedia id="social-media"></app-socialMedia>
-<app-contact id="contact"></app-contact>
+<a class="skip-link" href="#main-content" (click)="skipToMain($event)">Skip to main content</a>
+<app-header [activeSection]="activeSection()" />
+<main id="main-content" tabindex="-1">
+  <router-outlet />
+</main>
+<app-contact id="contact" />

@@ -1,159 +1,132 @@
-.img {
-  width: 100%;
+:host {
   display: block;
 }
 
-.body {
-  box-sizing: border-box;
+.hero {
+  padding-block: clamp(2.75rem, 6.5vw, 5.5rem) clamp(3.5rem, 7.5vw, 6.25rem);
+  scroll-margin-top: var(--header-height);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 5vw, 4rem);
   align-items: center;
-  background-color: #090909;
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' version='1.1' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns:svgjs='http://svgjs.dev/svgjs' width='2000' height='560' preserveAspectRatio='none' viewBox='0 0 2000 560'%3e%3cg mask='url(%26quot%3b%23SvgjsMask1816%26quot%3b)' fill='none'%3e%3crect width='2000' height='560' x='0' y='0' fill='url(%26quot%3b%23SvgjsLinearGradient1817%26quot%3b)'%3e%3c/rect%3e%3cpath d='M0 0L43.66 0L0 5.62z' fill='rgba(255%2c 255%2c 255%2c .1)'%3e%3c/path%3e%3cpath d='M0 5.62L43.66 0L442.02 0L0 198.36z' fill='rgba(255%2c 255%2c 255%2c .075)'%3e%3c/path%3e%3cpath d='M0 198.36L442.02 0L955.76 0L0 415.14z' fill='rgba(255%2c 255%2c 255%2c .05)'%3e%3c/path%3e%3cpath d='M0 415.14L955.76 0L1447.74 0L0 416.36z' fill='rgba(255%2c 255%2c 255%2c .025)'%3e%3c/path%3e%3cpath d='M2000 560L1509.03 560L2000 347.3z' fill='rgba(0%2c 0%2c 0%2c .1)'%3e%3c/path%3e%3cpath d='M2000 347.3L1509.03 560L1465.72 560L2000 283.16z' fill='rgba(0%2c 0%2c 0%2c .075)'%3e%3c/path%3e%3cpath d='M2000 283.16L1465.72 560L1167.74 560L2000 273.66z' fill='rgba(0%2c 0%2c 0%2c .05)'%3e%3c/path%3e%3cpath d='M2000 273.66L1167.74 560L545.78 560L2000 204.45000000000005z' fill='rgba(0%2c 0%2c 0%2c .025)'%3e%3c/path%3e%3c/g%3e%3cdefs%3e%3cmask id='SvgjsMask1816'%3e%3crect width='2000' height='560' fill='white'%3e%3c/rect%3e%3c/mask%3e%3clinearGradient x1='18%25' y1='164.29%25' x2='82%25' y2='-64.29%25' gradientUnits='userSpaceOnUse' id='SvgjsLinearGradient1817'%3e%3cstop stop-color='%230e2a47' offset='0'%3e%3c/stop%3e%3cstop stop-color='rgba(0%2c 0%2c 0%2c 1)' offset='0'%3e%3c/stop%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e");
-  background-size: cover;
-  background-repeat: no-repeat;
-  font-family: 'Abhaya Libre', serif;
-  overflow: hidden;
 }
 
-.text {
-  color: #ece4d7;
-  padding: 20px 24px 20px 20px;
-}
-
-h1 {
-  font-size: 3.1rem;
-  margin: 0 0 10px;
-  line-height: 1.05;
-}
-
-.role {
-  font-size: 1.65rem;
-  font-weight: 600;
-  color: #deae55;
-  margin: 0 0 8px;
-  line-height: 1.2;
-}
-
-.degree {
-  font-size: 1.2rem;
-  color: #ece4d7;
-  margin: 0 0 14px;
-  opacity: 0.92;
-}
-
-.tagline {
-  font-size: 1.08rem;
-  line-height: 1.5;
-  color: rgba(236, 228, 215, 0.85);
-  max-width: 34rem;
-  margin: 0 0 18px;
-}
-
-ul {
-  padding: 0;
-  margin: 0;
-}
-
-ul li {
-  display: inline-block;
-  margin: 5px 10px 5px 0;
-  font-size: 1.6rem;
-}
-
-li a {
-  color: #ece4d7;
-  transition: color 0.3s ease, transform 0.3s ease;
-  display: inline-block;
-}
-
-li a:hover {
-  color: #deae55;
-  transform: scale(1.1);
-}
-
-.slow {
-  animation-duration: 2s;
-}
-
-.side-nav {
-  position: fixed;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  z-index: 9999;
-  width: auto;
-  padding: 8px 4px;
-}
-
-.fixed {
-  position: relative;
-  writing-mode: vertical-lr;
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  text-decoration: none;
-  color: #ece4d7;
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  padding: 4px 6px;
-  transition: color 0.3s ease;
+  color: var(--text-muted);
+  margin: 0 0 1.1rem;
 }
 
-.fixed:hover {
-  color: #deae55;
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 5.4vw, 4.75rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0 0 1rem;
 }
 
-.fixed::after {
-  content: "";
+.hero-role {
+  font-family: var(--font-sans);
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  color: var(--accent);
+  margin: 0 0 1.25rem;
+}
+
+.hero-tagline {
+  font-size: clamp(1rem, 1.2vw, 1.09375rem);
+  line-height: 1.68;
+  color: var(--text-secondary);
+  max-width: 54ch;
+  margin: 0 0 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 2.25rem;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.hero-link:hover {
+  color: var(--accent);
+}
+
+.hero-media {
+  margin: 0;
+  width: 100%;
+  max-width: 320px;
+}
+
+.hero-portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 4.6;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  overflow: hidden;
+  background: radial-gradient(ellipse 76% 64% at 50% 42%, #36332e 0%, #23211e 62%, #171614 100%);
+}
+
+.hero-portrait-img {
   position: absolute;
-  right: 0;
-  top: 0;
-  width: 2px;
-  height: 0;
-  background-color: #deae55;
-  transition: height 0.35s ease;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 95%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  display: block;
 }
 
-.fixed:hover::after {
-  height: 100%;
+.hero-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
 }
 
-@media screen and (max-width: 768px) {
-  .order1 {
-    order: 2;
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
   }
 
-  .order2 {
-    order: 1;
-    text-align: center;
-    padding: 28px 20px 12px;
+  .hero-media {
+    max-width: 400px;
+    margin-left: auto;
   }
 
-  .tagline {
-    margin-inline: auto;
-  }
-
-  ul li {
-    margin: 5px 8px;
-  }
-
-  .side-nav {
-    display: none;
-  }
-}
-
-@media screen and (max-width: 360px) {
-  h1 {
-    font-size: 2.2rem;
-  }
-
-  .role {
-    font-size: 1.3rem;
-  }
-
-  .degree,
-  .tagline {
-    font-size: 1rem;
+  .hero-portrait-frame {
+    aspect-ratio: 4 / 5;
   }
 }

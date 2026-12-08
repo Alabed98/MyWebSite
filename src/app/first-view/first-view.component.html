@@ -1,38 +1,70 @@
-<div class="row body g-0">
-  <div class="col-md-7 align-items-end wow animate__animated animate__backInLeft slow circular--landscape order1">
-    <img src="/public/abdul3.png" alt="Portrait of Abdulrahman Alabed, Software Implementation Specialist" class="img">
-  </div>
-  <div class="col-md-4 text wow animate__animated animate__backInRight slow order2">
-    <h1>Abdulrahman<br>Alabed</h1>
-    <h2 class="role">Software Implementation Specialist</h2>
-    <p class="degree">B.Sc. Computer Science · Bonn, Germany</p>
-    <p class="tagline">Bridging customer requirements and tailored software solutions — with a strong foundation in software engineering, AI process automation, and AI-assisted app development.</p>
+<section class="hero section--canvas" aria-labelledby="hero-heading">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">Bonn, Germany · B.Sc. Computer Science</p>
 
-    <ul class="contact">
-      <li>
-        <a href="https://github.com/Alabed98" target="_blank" rel="noopener noreferrer" aria-label="Visit Abdulrahman Alabed on GitHub">
-          <i class="fa-brands fa-square-github" aria-hidden="true"></i>
-        </a>
-      </li>
-      <li>
-        <a href="https://www.linkedin.com/in/abdulrahman-alabed-044622300/" target="_blank" rel="noopener noreferrer" aria-label="Visit Abdulrahman Alabed on LinkedIn">
-          <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-        </a>
-      </li>
-      <li>
-        <a href="mailto:abdulrahman.alabed98@gmail.com" aria-label="Send an email to Abdulrahman Alabed">
-          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-        </a>
-      </li>
-    </ul>
-  </div>
+      <h1 id="hero-heading" class="hero-title">
+        Abdulrahman<br>Alabed
+      </h1>
 
-  <nav class="col-md-1 side-nav" aria-label="Section navigation">
-    <a class="fixed" href="#about-me"><span>About Me</span></a>
-    <a class="fixed" href="#experience"><span>Experience</span></a>
-    <a class="fixed" href="#tools"><span>Tech Stack</span></a>
-    <a class="fixed" href="#projects"><span>Projects</span></a>
-    <a class="fixed" href="#social-media"><span>Social Media</span></a>
-    <a class="fixed" href="#contact"><span>Contact</span></a>
-  </nav>
-</div>
+      <p class="hero-role">Software Implementation Specialist</p>
+
+      <p class="hero-tagline">
+        Configuring new software solutions and supporting existing clients with tailored requirements — while building AI-assisted apps and personal workflow automations in my free time.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="#projects">
+          <span>View Projects</span>
+          <app-icon name="arrow-down" [size]="16" />
+        </a>
+        <a class="btn btn--ghost" href="#contact">Get in Touch</a>
+      </div>
+
+      <ul class="hero-links" aria-label="Direct links">
+        <li>
+          <a
+            class="hero-link"
+            href="https://github.com/Alabed98"
+            target="_blank"
+            rel="noopener noreferrer">
+            <app-icon name="github" [size]="17" />
+            <span>GitHub</span>
+          </a>
+        </li>
+        <li>
+          <a
+            class="hero-link"
+            href="https://www.linkedin.com/in/abdulrahman-alabed-044622300/"
+            target="_blank"
+            rel="noopener noreferrer">
+            <app-icon name="linkedin" [size]="17" />
+            <span>LinkedIn</span>
+          </a>
+        </li>
+        <li>
+          <a
+            class="hero-link"
+            href="mailto:abdulrahman.alabed98@gmail.com">
+            <app-icon name="mail" [size]="17" />
+            <span>Email</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <figure class="hero-media">
+      <div class="hero-portrait-frame">
+        <img
+          src="/public/abdul3.png"
+          alt="Portrait of Abdulrahman Alabed, Software Implementation Specialist"
+          class="hero-portrait-img"
+          fetchpriority="high">
+      </div>
+      <figcaption class="hero-caption">
+        <span>HYPE Softwaretechnik GmbH</span>
+        <span>Since 03/2026</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>

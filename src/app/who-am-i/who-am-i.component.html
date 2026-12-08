@@ -1,32 +1,43 @@
-<div class="body row g-0 justify-content-center align-items-center">
-  <div class="col-4 d-flex justify-content-end pe-3">
-    <h1 style="margin: 0;">WHO<br> AM<br> I</h1>
+<section class="section section--surface" aria-labelledby="about-heading">
+  <div class="container about-grid">
+    <div class="about-aside">
+      <p class="section-eyebrow">01 / About</p>
+      <h2 id="about-heading" class="section-title">Who I Am</h2>
+
+      <dl class="facts-list">
+        <div class="fact-row">
+          <dt>Role</dt>
+          <dd>Software Implementation Specialist</dd>
+        </div>
+        <div class="fact-row">
+          <dt>Location</dt>
+          <dd>Bonn, Germany</dd>
+        </div>
+        <div class="fact-row">
+          <dt>Degree</dt>
+          <dd>B.Sc. Computer Science</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="about-content" appReveal>
+      <p class="about-lead">
+        Hi, I'm Abdulrahman — a Software Implementation Specialist with a B.Sc. in Computer Science, based in Bonn, Germany.
+      </p>
+
+      <p class="about-body">
+        In my role at HYPE Softwaretechnik GmbH, I configure new software solutions and support existing clients as their needs evolve — translating new requirements directly into tailored configurations.
+      </p>
+
+      <p class="about-body">
+        Outside of work, I explore AI as a personal hobby: building my own apps and software tools with AI-assisted workflows and automating everyday processes.
+      </p>
+
+      <div class="tenure-block">
+        <p class="tenure-label">Current Tenure · HYPE Softwaretechnik GmbH</p>
+        <p class="tenure-value">{{ count() }}</p>
+        <p class="tenure-note">Working as Software Implementation Specialist since March 2026.</p>
+      </div>
+    </div>
   </div>
-
-  <div class="col-8 ps-3">
-    <div #highlightText>
-      <p>Hi, I'm Abdulrahman.</p>
-      <ul><li></li></ul>
-    </div>
-
-    <div #highlightText>
-      <p>I'm a Software Implementation Specialist with a B.Sc. in Computer Science, based in Bonn, Germany.</p>
-      <ul><li></li></ul>
-    </div>
-
-    <div #highlightText>
-      <p>In my role, I focus on configuring software solutions, analyzing requirements, leading customer workshops, and guiding projects from kickoff to go-live.</p>
-      <ul><li></li></ul>
-    </div>
-
-    <div #highlightText>
-      <p>Beyond implementation, I build modern apps and automate processes and workflows using AI and multi-agent systems.</p>
-      <ul><li></li></ul>
-    </div>
-
-    <div #highlightText>
-      <p>I have been working as a Software Implementation Specialist at HYPE Softwaretechnik GmbH for <span id="counter">{{ count }}</span>.</p>
-      <ul><li></li></ul>
-    </div>
-  </div>
-</div>
+</section>

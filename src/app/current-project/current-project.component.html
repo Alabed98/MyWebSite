@@ -1,72 +1,136 @@
-<section class="body">
-  <div class="projects-wrapper">
-    <h1 class="section-title">Projects</h1>
+<section class="section section--canvas section--bordered" aria-labelledby="projects-heading">
+  <div class="container">
+    <header class="section-header">
+      <p class="section-eyebrow">04 / Projects</p>
+      <h2 id="projects-heading" class="section-title">Selected Projects</h2>
+    </header>
 
-    @for (project of projects; track project.id) {
-      @let activeIndex = getActiveIndex(project.id);
-      @let currentSlide = project.slides[activeIndex];
+    <!-- Featured Current Project -->
+    <article class="project-featured" appReveal>
+      <ng-container *ngTemplateOutlet="projectSplit; context: { $implicit: featuredProject }" />
+    </article>
 
-      <article class="project-card">
-        <div class="project-header">
-          <span class="project-badge" [class.project-badge--current]="project.isCurrent">
-            {{ project.badge }}
-          </span>
-          <h2 class="project-title">{{ project.title }}</h2>
-        </div>
+    <!-- Past Projects Master-Detail Tabs -->
+    <div class="past-projects" appReveal>
+      <p class="past-label">Past Projects</p>
 
-        <p class="project-description">{{ project.description }}</p>
-
-        <ul class="tech-chips" [attr.aria-label]="project.title + ' technologies'">
-          @for (tech of project.techStack; track tech) {
-            <li class="tech-chip">{{ tech }}</li>
-          }
-        </ul>
-
-        <div class="carousel-shell" role="region" [attr.aria-label]="project.title + ' screenshots'">
-          <div class="carousel-stage" [class.carousel-stage--portrait]="project.orientation === 'portrait'">
-            <button
-              type="button"
-              class="carousel-btn carousel-btn--prev"
-              aria-label="Previous slide"
-              (click)="prevSlide(project)">
-              <span aria-hidden="true">&#8249;</span>
-            </button>
-
-            <img
-              class="carousel-image"
-              [class.carousel-image--portrait]="project.orientation === 'portrait'"
-              [src]="currentSlide.src"
-              [alt]="currentSlide.alt"
-              loading="lazy">
-
-            <button
-              type="button"
-              class="carousel-btn carousel-btn--next"
-              aria-label="Next slide"
-              (click)="nextSlide(project)">
-              <span aria-hidden="true">&#8250;</span>
-            </button>
-          </div>
-
-          <div class="carousel-meta">
-            <div class="carousel-dots" role="tablist" [attr.aria-label]="project.title + ' slide selection'">
-              @for (slide of project.slides; track slide.src; let idx = $index) {
-                <button
-                  type="button"
-                  class="carousel-dot"
-                  [class.carousel-dot--active]="idx === activeIndex"
-                  [attr.aria-label]="'Go to slide ' + (idx + 1)"
-                  [attr.aria-current]="idx === activeIndex ? 'true' : null"
-                  (click)="goToSlide(project.id, idx)">
-                </button>
-              }
-            </div>
-            <span class="carousel-counter" aria-live="polite">
-              {{ activeIndex + 1 }} / {{ project.slides.length }}
+      <div class="project-tabs" role="tablist" aria-label="Past projects">
+        @for (project of pastProjects; track project.id; let idx = $index) {
+          @let isSelected = activePastId() === project.id;
+          <button
+            #pastTabBtn
+            type="button"
+            role="tab"
+            class="project-tab"
+            [class.project-tab--active]="isSelected"
+            [id]="'tab-' + project.id"
+            [attr.aria-selected]="isSelected"
+            [attr.aria-controls]="'panel-' + project.id"
+            [tabindex]="isSelected ? 0 : -1"
+            (click)="selectPastProject(project.id)"
+            (keydown)="onTabKeydown($event, idx)">
+            <span class="tab-index">{{ project.indexLabel }}</span>
+            <span class="tab-text">
+              <span class="tab-title">{{ project.title }}</span>
+              <span class="tab-category">{{ project.shortCategory }}</span>
             </span>
-          </div>
-        </div>
-      </article>
-    }
+          </button>
+        }
+      </div>
+
+      @let selectedPast = activePastProject();
+      <div
+        class="project-panel"
+        role="tabpanel"
+        [id]="'panel-' + selectedPast.id"
+        [attr.aria-labelledby]="'tab-' + selectedPast.id">
+        <ng-container *ngTemplateOutlet="projectSplit; context: { $implicit: selectedPast }" />
+      </div>
+    </div>
   </div>
 </section>
+
+<ng-template #projectSplit let-project>
+  @let activeIndex = getActiveIndex(project.id);
+  @let currentSlide = project.slides[activeIndex];
+
+  <div class="project-split">
+    <div class="project-copy">
+      <p class="project-meta" [class.project-meta--current]="project.isCurrent">
+        {{ project.metaLabel }}
+      </p>
+      <h3 class="project-title">{{ project.title }}</h3>
+      <p class="project-description">{{ project.description }}</p>
+
+      <ul class="tech-tags" [attr.aria-label]="project.title + ' technologies'">
+        @for (tech of project.techStack; track tech) {
+          <li class="mono-tag">{{ tech }}</li>
+        }
+      </ul>
+    </div>
+
+    <div
+      class="project-carousel"
+      role="region"
+      aria-roledescription="carousel"
+      [attr.aria-label]="project.title + ' screenshots'"
+      tabindex="0"
+      (keydown)="onCarouselKeydown($event, project)">
+      <div
+        class="project-stage"
+        [class.project-stage--studio]="project.mediaStyle === 'studio-render'"
+        [class.project-stage--cutout]="project.mediaStyle === 'desktop-cutout'"
+        (pointerdown)="onPointerDown($event, project.id)"
+        (pointerup)="onPointerUp($event, project)"
+        (pointercancel)="onPointerCancel(project.id)">
+        <img
+          class="project-image"
+          [class.project-image--studio]="project.mediaStyle === 'studio-render'"
+          [class.project-image--cutout]="project.mediaStyle === 'desktop-cutout'"
+          [src]="currentSlide.src"
+          [alt]="currentSlide.alt"
+          loading="lazy"
+          draggable="false">
+      </div>
+
+      <div class="carousel-controls">
+        <div class="carousel-status">
+          <div class="carousel-segments" role="group" [attr.aria-label]="project.title + ' slide selection'">
+            @for (slide of project.slides; track slide.src; let idx = $index) {
+              <button
+                type="button"
+                class="carousel-segment"
+                [class.carousel-segment--active]="idx === activeIndex"
+                [attr.aria-label]="'Go to slide ' + (idx + 1) + ' of ' + project.slides.length"
+                [attr.aria-current]="idx === activeIndex ? 'true' : null"
+                (click)="goToSlide(project.id, idx)">
+                <span class="segment-bar" aria-hidden="true"></span>
+              </button>
+            }
+          </div>
+
+          <span class="carousel-counter" aria-live="polite" aria-atomic="true">
+            {{ formatSlideNumber(activeIndex + 1) }} / {{ formatSlideNumber(project.slides.length) }}
+          </span>
+        </div>
+
+        <div class="carousel-arrows">
+          <button
+            type="button"
+            class="icon-btn"
+            [attr.aria-label]="'Previous ' + project.title + ' screenshot'"
+            (click)="prevSlide(project)">
+            <app-icon name="arrow-left" [size]="18" />
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            [attr.aria-label]="'Next ' + project.title + ' screenshot'"
+            (click)="nextSlide(project)">
+            <app-icon name="arrow-right" [size]="18" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
